@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphical Abstract – Patient Decision Aid for Proton Radiotherapy Trial</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .poster {
+    width: 1100px;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,.12);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #1a3a5c 0%, #2a5f8f 50%, #3a7fbf 100%);
+    color: #fff;
+    padding: 36px 48px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(255,255,255,.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.7);
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+    max-width: 900px;
+  }
+  .header-meta {
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,.75);
+    line-height: 1.5;
+  }
+
+  /* ── BODY ── */
+  .body { padding: 36px 48px 40px; }
+
+  /* ── PROBLEM-SOLUTION ROW ── */
+  .ps-row {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    align-items: start;
+    gap: 0;
+    margin-bottom: 36px;
+  }
+  .ps-card {
+    border-radius: 14px;
+    padding: 24px 26px;
+  }
+  .ps-card.problem {
+    background: #fef3f2;
+    border: 1.5px solid #fecdca;
+  }
+  .ps-card.solution {
+    background: #ecfdf3;
+    border: 1.5px solid #abefc6;
+  }
+  .ps-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+  .ps-card.problem h3 { color: #b42318; }
+  .ps-card.solution h3 { color: #067647; }
+  .ps-card p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #344054;
+  }
+  .ps-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: #98a2b3;
+    padding-top: 36px;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #1a3a5c;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, #d0d5dd, transparent);
+  }
+
+  /* ── FRAMEWORKS BAR ── */
+  .fw-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .fw-chip {
+    background: #eff4ff;
+    border: 1px solid #c7d7fe;
+    color: #3538cd;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ── 5-STEP PROCESS ── */
+  .steps {
+    display: flex;
+    gap: 0;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    padding: 0 6px;
+  }
+  .step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 auto 10px;
+    position: relative;
+    z-index: 2;
+  }
+  .step:nth-child(1) .step-num { background: #dc6803; }
+  .step:nth-child(2) .step-num { background: #0086c9; }
+  .step:nth-child(3) .step-num { background: #6938ef; }
+  .step:nth-child(4) .step-num { background: #e31b54; }
+  .step:nth-child(5) .step-num { background: #067647; }
+
+  /* connector line */
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: calc(50% + 26px);
+    width: calc(100% - 52px);
+    height: 3px;
+    background: #e4e7ec;
+    z-index: 1;
+  }
+
+  .step-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #344054;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .step-detail {
+    font-size: 10.5px;
+    color: #667085;
+    line-height: 1.45;
+  }
+  .step-version {
+    margin-top: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #98a2b3;
+  }
+
+  /* ── IPDAS GAPS ── */
+  .gaps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .gap-card {
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .gap-card .icon {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+  }
+  .gap-card p {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #344054;
+    font-weight: 500;
+  }
+  .gap-card:nth-child(1) { background: #fef6ee; }
+  .gap-card:nth-child(1) .icon { background: #f9dbaf; }
+  .gap-card:nth-child(2) { background: #f0f9ff; }
+  .gap-card:nth-child(2) .icon { background: #b9e6fe; }
+  .gap-card:nth-child(3) { background: #fdf2fa; }
+  .gap-card:nth-child(3) .icon { background: #fcceee; }
+  .gap-card:nth-child(4) { background: #f5f3ff; }
+  .gap-card:nth-child(4) .icon { background: #d9d6fe; }
+  .gap-card:nth-child(5) { background: #ecfdf3; }
+  .gap-card:nth-child(5) .icon { background: #abefc6; }
+  .gap-card:nth-child(6) { background: #fffaeb; }
+  .gap-card:nth-child(6) .icon { background: #fedf89; }
+
+  /* ── OUTCOME ROW ── */
+  .outcome-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 0;
+  }
+  .outcome-card {
+    border-radius: 14px;
+    padding: 22px 24px;
+    border: 1.5px solid #e4e7ec;
+    background: #fafbfc;
+  }
+  .outcome-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a3a5c;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .outcome-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .outcome-card li {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #475467;
+    padding: 3px 0 3px 18px;
+    position: relative;
+  }
+  .outcome-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #17b26a;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #f9fafb;
+    border-top: 1.5px solid #e4e7ec;
+    padding: 18px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left {
+    font-size: 11px;
+    color: #98a2b3;
+    line-height: 1.5;
+  }
+  .footer-badge {
+    background: #1a3a5c;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 6px;
+    letter-spacing: .5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-label">Graphical Abstract</div>
+    <h1>Development of a Patient Decision Aid for a Proton Radiotherapy Trial:<br>An Iterative Process with User-Centred Design Elements</h1>
+    <div class="header-meta">
+      Kristensen AW et al. &nbsp;·&nbsp; Head &amp; Neck Cancer &nbsp;·&nbsp; Proton vs Photon Radiotherapy &nbsp;·&nbsp; Randomised Clinical Trial
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- PROBLEM → SOLUTION -->
+    <div class="ps-row">
+      <div class="ps-card problem">
+        <h3>⚠ Problem</h3>
+        <p>
+          Standard Patient Information Leaflets (PILs) meet ethical and regulatory requirements but do <strong>not</strong> provide balanced comparisons of treatment options, value clarification tools, or structured decision support — leaving patients with head &amp; neck cancer under-supported when deciding about clinical trial participation.
+        </p>
+      </div>
+      <div class="ps-arrow">➜</div>
+      <div class="ps-card solution">
+        <h3>✦ Solution</h3>
+        <p>
+          A <strong>Patient Decision Aid (PtDA)</strong> was systematically developed through an iterative, theory-informed, user-centred process — providing balanced information, explicit option comparison, value clarification, and deliberation guidance for trial participation decisions.
+        </p>
+      </div>
+    </div>
+
+    <!-- GUIDING FRAMEWORKS -->
+    <div class="section-title">Guiding Frameworks</div>
+    <div class="fw-bar">
+      <span class="fw-chip">🔬 MRC Framework</span>
+      <span class="fw-chip">🧭 Ottawa Decision Support (ODSF)</span>
+      <span class="fw-chip">📋 IPDAS Criteria</span>
+      <span class="fw-chip">👤 UCD-11</span>
+      <span class="fw-chip">🤝 MIND-IT Framework</span>
+    </div>
+
+    <!-- 5-STEP DEVELOPMENT PROCESS -->
+    <div class="section-title">Five-Step Iterative Development Process</div>
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-label">Scoping</div>
+        <div class="step-detail">3 prior studies, IPDAS review of PIL, HCP workshop (n=24)</div>
+        <div class="step-version">Needs identification</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-label">Drafting Prototype</div>
+        <div class="step-detail">19-page draft based on ODSF &amp; IPDAS domains</div>
+        <div class="step-version">Version 1</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-label">Iterative Refinement</div>
+        <div class="step-detail">Development group review: content, structure, usability</div>
+        <div class="step-version">Versions 2–4</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-label">Alpha Testing</div>
+        <div class="step-detail">Think-aloud interviews with 5 patients &amp; 8 clinicians</div>
+        <div class="step-version">Versions 5–6</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-label">Finalisation</div>
+        <div class="step-detail">Expert review, IPDAS alignment, readability testing (LIX)</div>
+        <div class="step-version">Versions 7–8</div>
+      </div>
+
+    </div>
+
+    <!-- IPDAS GAPS ADDRESSED -->
+    <div class="section-title">Key IPDAS Gaps Addressed in the PtDA</div>
+    <div class="gaps-grid">
+      <div class="gap-card">
+        <div class="icon">🎯</div>
+        <p><strong>Decision clarification</strong> — Trial framed as explicit treatment decision alongside standard care</p>
+      </div>
+      <div class="gap-card">
+        <div class="icon">⚖️</div>
+        <p><strong>Balanced options</strong> — Side-by-side comparison of photon (X-ray) vs proton radiotherapy</p>
+      </div>
+      <div class="gap-card">
+        <div class="icon">📊</div>
+        <p><strong>Probabilities &amp; equipoise</strong> — Allocation odds communicated with natural frequencies and percentages</p>
+      </div>
+      <div class="gap-card">
+        <div class="icon">💎</div>
+        <p><strong>Values clarification</strong> — Tool for weighing personal trade-offs (travel, accommodation, life)</p>
+      </div>
+      <div class="gap-card">
+        <div class="icon">💬</div>
+        <p><strong>Deliberation guidance</strong> — Structured reflection, SURE test, discussion prompts</p>
+      </div>
+      <div class="gap-card">
+        <div class="icon">📖</div>
+        <p><strong>Plain language</strong> — Simplified text, visual aids, icons; readability ≈ 8th grade level</p>
+      </div>
+    </div>
+
+    <!-- OUTCOME -->
+    <div class="section-title">Outcome</div>
+    <div class="outcome-row">
+      <div class="outcome-card">
+        <h4>📄 Final PtDA (7 pages)</h4>
+        <ul>
+          <li>Balanced, plain-language information on both radiotherapy options</li>
+          <li>Visual decision tree and side-by-side comparison table</li>
+          <li>Value clarification exercise for personal trade-offs</li>
+          <li>SURE screening test for decisional conflict</li>
+          <li>Designed for take-home use with family</li>
+        </ul>
+      </div>
+      <div class="outcome-card">
+        <h4>🔮 Implications &amp; Next Steps</h4>
+        <ul>
+          <li>Addresses decisional needs not met by standard PILs</li>
+          <li>Development approach transferable to other RCTs</li>
+          <li>Feasibility and implementation study planned</li>
+          <li>Applicable beyond proton therapy to broader trial contexts</li>
+          <li>8 iterative versions ensured stakeholder alignment</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      Kristensen AW et al. &nbsp;·&nbsp; Development period: April – November 2023<br>
+      Frameworks: MRC · ODSF · IPDAS · UCD-11 · MIND-IT &nbsp;|&nbsp; Data analysis: Interpretive Description (NVivo 15)
+    </div>
+    <div class="footer-badge">DAHANCA 35 — Proton vs Photon RCT</div>
+  </div>
+
+</div>
+
+</body>
+</html>
